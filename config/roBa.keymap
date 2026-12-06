@@ -1,5 +1,6 @@
 // エンコーダのマウススクロール量 (ZMK 既定は 10)
 // pointing.h 内で #ifndef ガードされているため include より前に置くこと
+
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 100
 
 #include <behaviors.dtsi>
@@ -60,6 +61,7 @@
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
             bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
+
             tap-ms = <20>;
         };
 
@@ -118,22 +120,22 @@
 
         MODE {
             bindings = <
-&to 6   &trans  &trans  &trans  &to 5                                   &kp C_VOLUME_UP    &trans  &trans  &trans  &trans
+&to 6   &trans  &trans  &trans  &to 4                                   &kp C_VOLUME_UP    &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans            &trans        &kp C_VOLUME_DOWN  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans            &to 0         &trans             &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &bt BT_SEL 0      &bt BT_SEL 2  &bt BT_SEL 1                               &to 0
             >;
         };
 
-        ZZZ {
+        AzuPro {
             bindings = <
-&kp ESCAPE    &kp W             &none    &kp R   &kp T                       &mkp MB3   &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4
-&kp A         &kp S             &kp D    &kp F   &kp G   &trans      &trans  &kp H      &mkp MB1      &kp E         &mkp MB2      &kp Q
-&kp F1        &kp F2            &kp F3   &kp F4  &kp F5  &kp F6      &trans  &none      &kp M         &kp N         &kp C         &kp L
-&kp LEFT_ALT  &kp LEFT_CONTROL  &kp TAB  &kp F   &none   &none       &none   &kp SPACE                                            &to 0
+&kp Q   &kp W   &kp E   &kp R      &kp T                      &kp Y  &kp N1    &kp N2     &kp N3          &kp P
+&kp A   &kp S   &kp D   &kp F      &kp G  &trans      &trans  &kp H  &mkp MB1  &mkp MB2   &kp LEFT_SHIFT  &kp SEMI
+&kp Z   &kp X   &kp C   &kp V      &kp B  &trans      &trans  &kp N  &kp M     &kp COMMA  &kp DOT         &kp FSLH
+&trans  &trans  &trans  &kp SPACE  &none  &none       &none   &kp T                                       &to 0
             >;
 
-            sensor-bindings = <&inc_dec_kp K_SCROLL_UP K_SCROLL_DOWN>;
+            sensor-bindings = <&scroll_up_down>;
         };
 
         SHADOWVERSE {
